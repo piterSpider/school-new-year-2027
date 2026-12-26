@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Новогоднее поздравление 🎄</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(180deg, #0a1a3a 0%, #1a2f6a 40%, #2a4a8a 100%);
+    color: #fff;
+    min-height: 100vh;
+    padding-bottom: 60px;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+      radial-gradient(2px 2px at 40% 70%, #fff, transparent),
+      radial-gradient(1px 1px at 60% 20%, #fff, transparent),
+      radial-gradient(2px 2px at 80% 50%, #fff, transparent),
+      radial-gradient(1px 1px at 10% 80%, #fff, transparent),
+      radial-gradient(2px 2px at 90% 10%, #fff, transparent),
+      radial-gradient(1px 1px at 50% 90%, #fff, transparent);
+    background-size: 200px 200px;
+    animation: twinkle 4s infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+  }
+
+  header {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 40px 20px 20px;
+  }
+  header h1 {
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    background: linear-gradient(90deg, #ffd700, #fff, #ff6b6b, #ffd700);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite;
+    text-shadow: 0 0 30px rgba(255,215,0,0.3);
+  }
+  @keyframes shine {
+    to { background-position: 300% 0; }
+  }
+  header p { margin-top: 10px; font-size: 1.1rem; color: #cfe0ff; }
+
+  nav {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    position: sticky;
+    top: 0;
+    background: rgba(10,26,58,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,215,0,0.3);
+  }
+  nav button {
+    background: linear-gradient(135deg, #1a3a7a, #2a5aaa);
+    border: 1px solid rgba(255,215,0,0.5);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+  }
+  nav button:hover {
+    background: linear-gradient(135deg, #2a5aaa, #4a7adc);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255,215,0,0.3);
+  }
+  nav button.active {
+    background: linear-gradient(135deg, #d4a017, #ffd700);
+    color: #0a1a3a;
+    font-weight: bold;
+  }
+
+  .section {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 25px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 20px;
+    border: 1px solid rgba(255,215,0,0.25);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+  .section.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section h2 {
+    font-size: 1.8rem;
+    color: #ffd700;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .section img {
+    max-width: 100%;
+    border-radius: 15px;
+    display: block;
+    margin: 20px auto;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  }
+  .greeting-text {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    text-align: center;
+    color: #eaf2ff;
+  }
+
+  /* Ёлка */
+  .tree-editor {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .tree-container {
+    position: relative;
+    width: 260px;
+    height: 380px;
+    background: radial-gradient(ellipse at bottom, rgba(255,215,0,0.08), transparent 70%);
+    border-radius: 15px;
+  }
+  .tree {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-bottom: 140px solid #1e7a3a;
+    margin-bottom: 60px;
+  }
+  .tree::before {
+    content: '';
+    position: absolute;
+    top: 60px;
+    left: -85px;
+    border-left: 85px solid transparent;
+    border-right: 85px solid transparent;
+    border-bottom: 110px solid #2a9a4a;
+  }
+  .tree::after {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: -55px;
+    border-left: 55px solid transparent;
+    border-right: 55px solid transparent;
+    border-bottom: 85px solid #36b85c;
+  }
+  .trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32px;
+    height: 60px;
+    background: linear-gradient(90deg, #6b3f1f, #8b5a2b, #6b3f1f);
+    border-radius: 0 0 6px 6px;
+  }
+  .star {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.2rem;
+    filter: drop-shadow(0 0 10px #ffd700);
+    animation: starPulse 2s infinite alternate;
+  }
+  @keyframes starPulse {
+    from { transform: translateX(-50%) scale(1); }
+    to { transform: translateX(-50%) scale(1.15); }
+  }
+  .decor {
+    position: absolute;
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    filter: drop-shadow(0 0 6px rgba(255,255,0,0.6));
+  }
+  .decor:hover { transform: scale(1.2); }
+
+  .decor-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 180px;
+  }
+  .decor-buttons button {
+    background: linear-gradient(135deg, #2a5aaa, #4a7adc);
+    border: 1px solid rgba(255,215,0,0.4);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.25s;
+  }
+  .decor-buttons button:hover {
+    background: linear-gradient(135deg, #4a7adc, #6a9aec);
+    transform: scale(1.05);
+  }
+  .decor-buttons button:active { transform: scale(0.97); }
+  .decor-buttons .reset {
+    background: linear-gradient(135deg, #aa2a2a, #dc4a4a);
+    margin-top: 10px;
+  }
+
+  /* Мемы */
+  .memes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .memes-grid img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform 0.3s;
+    cursor: pointer;
+  }
+  .memes-grid img:hover { transform: scale(1.04); }
+
+  /* Письмо */
+  .letter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .letter-form input, .letter-form textarea {
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,215,0,0.4);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-size: 1rem;
+    font-family: inherit;
+  }
+  .letter-form textarea { min-height: 120px; resize: vertical; }
+  .letter-form input::placeholder, .letter-form textarea::placeholder { color: #a8c0e8; }
+  .letter-form button {
+    background: linear-gradient(135deg, #d4a017, #ffd700);
+    color: #0a1a3a;
+    font-weight: bold;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1.05rem;
+    transition: all 0.3s;
+  }
+  .letter-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255,215,0,0.5);
+  }
+  .letter-form button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .reply-box {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255,215,0,0.1);
+    border: 1px dashed rgba(255,215,0,0.6);
+    display: none;
+    animation: fadeIn 0.6s ease;
+  }
+  .reply-box.show { display: block; }
+  .reply-box h3 { color: #ffd700; margin-bottom: 10px; }
+  .reply-box p { line-height: 1.7; }
+
+  /* Фильм */
+  .video-wrap {
+    display: flex;
+    justify-content: center;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  }
+  .video-wrap iframe { max-width: 100%; }
+
+  /* Подарки */
+  .gifts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .gift-card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 15px;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid rgba(255,215,0,0.3);
+    transition: transform 0.3s;
+  }
+  .gift-card:hover { transform: translateY(-5px); }
+  .gift-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 0;
+  }
+  .gift-card p { margin-top: 10px; font-size: 1rem; color: #eaf2ff; }
+
+  /* Музыка */
+  .music-player {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    z-index: 100;
+    background: rgba(10,26,58,0.9);
+    border: 1px solid rgba(255,215,0,0.4);
+    border-radius: 50px;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+  }
+  .music-player button {
+    background: #ffd700;
+    color: #0a1a3a;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .music-player span { font-size: 0.85rem; color: #cfe0ff; }
+
+  @media (max-width: 600px) {
+    .section { margin: 20px 12px; padding: 18px; }
+    .tree-container { transform: scale(0.9); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎄 С Новым Годом! 🎄</h1>
+  <p>Сайт-поздравление с теплом и волшебством</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('greeting', this)">Поздравление</button>
+  <button onclick="showSection('tree', this)">Ёлка</button>
+  <button onclick="showSection('memes', this)">Мемы</button>
+  <button onclick="showSection('letter', this)">Письмо Деду Морозу</button>
+  <button onclick="showSection('movie', this)">Фильм</button>
+  <button onclick="showSection('gifts', this)">Подарки</button>
+</nav>
+
+<!-- 1. Основное поздравление -->
+<section id="greeting" class="section active">
+  <h2>С Новым Годом и Рождеством!</h2>
+  <img src="cover.jfif" alt="Новогодняя открытка">
+  <div class="greeting-text">
+    <p>✨ Дорогие друзья! ✨</p>
+    <p style="margin-top:14px;">
+      Пусть этот Новый год принесёт в ваш дом тепло, уют и счастье.
+      Пусть сбудутся самые заветные мечты, а каждый день будет наполнен
+      радостью и светлыми моментами. Забудьте все печали уходящего года —
+      впереди время чудес и новых начинаний!
+    </p>
+    <p style="margin-top:14px;">
+      🎁 Здоровья, любви, вдохновения и волшебства вам и вашим близким! 🎁
+    </p>
+    <p style="margin-top:14px; color:#ffd700; font-weight:bold;">
+      С любовью и наилучшими пожеланиями! ❄️
+    </p>
+  </div>
+</section>
+
+<!-- 2. Редактор новогодней ёлки -->
+<section id="tree" class="section">
+  <h2>🎄 Редактор новогодней ёлки</h2>
+  <div class="tree-editor">
+    <div class="tree-container" id="treeContainer">
+      <div class="star">⭐</div>
+      <div class="tree"></div>
+      <div class="trunk"></div>
+    </div>
+    <div class="decor-buttons">
+      <button onclick="addDecor('🔴')">🔴 Красный шар</button>
+      <button onclick="addDecor('🟡')">🟡 Жёлтый шар</button>
+      <button onclick="addDecor('🔵')">🔵 Синий шар</button>
+      <button onclick="addDecor('🟢')">🟢 Зелёный шар</button>
+      <button onclick="addDecor('⭐')">⭐ Звезда</button>
+      <button onclick="addDecor('🎁')">🎁 Подарок</button>
+      <button onclick="addDecor('❄️')">❄️ Снежинка</button>
+      <button onclick="addDecor('🍬')">🍬 Конфета</button>
+      <button onclick="addDecor('🕯️')">🕯️ Свеча</button>
+      <button class="reset" onclick="clearTree()">🗑️ Очистить ёлку</button>
+    </div>
+  </div>
+  <p style="text-align:center; margin-top:18px; color:#cfe0ff;">
+    Нажимайте на кнопки — украшения появляются на ёлке! 🎉
+  </p>
+</section>
+
+<!-- 3. Новогодние мемы -->
+<section id="memes" class="section">
+  <h2>😂 Новогодние мемы</h2>
+  <div class="memes-grid">
+    <img src="mem1.webp" alt="Мем 1">
+    <img src="mem2.jpg" alt="Мем 2">
+    <img src="mem3.jfif" alt="Мем 3">
+  </div>
+</section>
+
+<!-- 4. Письмо Деду Морозу -->
+<section id="letter" class="section">
+  <h2>✉️ Письмо Деду Морозу</h2>
+  <img src="cover.jfif" alt="Отправка письма" style="max-height:220px; object-fit:cover;">
+  <div class="letter-form">
+    <input type="text" id="childName" placeholder="Ваше имя">
+    <textarea id="letterText" placeholder="Напишите письмо Деду Морозу..."></textarea>
+    <button id="sendBtn" onclick="sendLetter()">Отправить письмо</button>
+  </div>
+  <div class="reply-box" id="replyBox">
+    <h3>🎅 Ответ от Деда Мороза</h3>
+    <p id="replyText"></p>
+  </div>
+</section>
+
+<!-- 5. Новогодний фильм -->
+<section id="movie" class="section">
+  <h2>🎬 Новогодний фильм — «Чарли и шоколадная фабрика»</h2>
+  <div class="video-wrap">
+    <iframe width="720" height="405"
+      src="https://rutube.ru/play/embed/d198b60e19eab606eeb6d31af09ef82d/"
+      style="border: none;" allow="clipboard-write; autoplay" allowFullScreen></iframe>
+  </div>
+</section>
+
+<!-- 6. Подарки -->
+<section id="gifts" class="section">
+  <h2>🎁 Подарки, которые я хочу на Новый год</h2>
+  <div class="gifts-grid">
+    <div class="gift-card">
+      <img src="gift1.jpg" alt="Пудель">
+      <p>🐩 Пудель №1</p>
+    </div>
+    <div class="gift-card">
+      <img src="gift2.jfif" alt="Пудель">
+      <p>🐩 Пудель №2</p>
+    </div>
+    <div class="gift-card">
+      <img src="gift3.jfif" alt="Пудель">
+      <p>🐩 Пудель №3</p>
+    </div>
+  </div>
+</section>
+
+<!-- Фоновая музыка -->
+<div class="music-player">
+  <button id="musicToggle" onclick="toggleMusic()">🔊</button>
+  <span>Новогодняя музыка</span>
+</div>
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // Переключение разделов
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Редактор ёлки
+  function addDecor(symbol) {
+    const container = document.getElementById('treeContainer');
+    const el = document.createElement('div');
+    el.className = 'decor';
+    el.textContent = symbol;
+
+    // Случайная позиция внутри треугольника ёлки
+    const top = 40 + Math.random() * 230; // от 40 до 270px сверху
+    const halfWidth = (top / 270) * 90 + 10;
+    const left = 130 + (Math.random() * 2 - 1) * halfWidth;
+
+    el.style.top = top + 'px';
+    el.style.left = left + 'px';
+    el.style.transform = 'translate(-50%, -50%) rotate(' + (Math.random() * 30 - 15) + 'deg)';
+
+    // Клик по украшению — удалить
+    el.addEventListener('click', () => el.remove());
+    container.appendChild(el);
+  }
+
+  function clearTree() {
+    document.querySelectorAll('#treeContainer .decor').forEach(d => d.remove());
+  }
+
+  // Письмо Деду Морозу
+  function sendLetter() {
+    const name = document.getElementById('childName').value.trim() || 'Дорогой друг';
+    const text = document.getElementById('letterText').value.trim();
+    const btn = document.getElementById('sendBtn');
+    const replyBox = document.getElementById('replyBox');
+    const replyText = document.getElementById('replyText');
+
+    if (!text) {
+      alert('Пожалуйста, напишите письмо Деду Морозу!');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = '✉️ Письмо отправлено... Ожидайте ответ (2 мин)';
+    replyBox.classList.remove('show');
+
+    // Через 2 минуты (120000 мс) приходит ответ
+    setTimeout(() => {
+      replyText.innerHTML =
+        `<strong>Здравствуй, ${name}!</strong><br><br>` +
+        `Спасибо за твоё письмо! Я получил его и очень обрадовался. ` +
+        `Ты написал(а): <em>«${text.substring(0, 100)}${text.length > 100 ? '...' : ''}»</em><br><br>` +
+        `Я обязательно исполню твоё желание в Новом году! ` +
+        `Веди себя хорошо, помогай близким и верь в чудеса — они рядом! 🎄🎁<br><br>` +
+        `<strong>С любовью, Дедушка Мороз ❄️</strong>`;
+      replyBox.classList.add('show');
+      btn.disabled = false;
+      btn.textContent = 'Отправить ещё одно письмо';
+    }, 120000);
+  }
+
+  // Фоновая музыка
+  const music = document.getElementById('bgMusic');
+  const musicBtn = document.getElementById('musicToggle');
+  let musicStarted = false;
+
+  function toggleMusic() {
+    if (music.paused) {
+      music.play().catch(() => {});
+      musicBtn.textContent = '🔊';
+    } else {
+      music.pause();
+      musicBtn.textContent = '🔇';
+    }
+  }
+
+  // Попытка автозапуска при первом клике/касании
+  function startMusicOnce() {
+    if (!musicStarted) {
+      musicStarted = true;
+      music.play().catch(() => {});
+      musicBtn.textContent = '🔊';
+    }
+    document.removeEventListener('click', startMusicOnce);
+    document.removeEventListener('touchstart', startMusicOnce);
+  }
+  document.addEventListener('click', startMusicOnce);
+  document.addEventListener('touchstart', startMusicOnce);
+</script>
+
+</body>
+</html>

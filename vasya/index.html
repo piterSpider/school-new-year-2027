@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Новогоднее волшебство 2027</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+    background:#071b18;color:white;
+    font-family:Arial,sans-serif;
+    overflow-x:hidden;
+}
+:root{
+    --red:#e63946;
+    --green:#159957;
+    --gold:#ffd166;
+}
+header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(3,25,21,.96);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid #ffffff20;
+    padding:15px 4%;
+}
+nav{
+    display:flex;justify-content:space-between;
+    align-items:center;flex-wrap:wrap;gap:12px;
+}
+.logo{font-size:23px;font-weight:bold;color:var(--gold)}
+nav a{
+    color:white;text-decoration:none;
+    margin:5px 7px;font-size:14px;
+}
+nav a:hover{color:var(--gold)}
+.music-btn{
+    border:1px solid var(--gold);
+    background:transparent;color:var(--gold);
+    padding:9px 14px;border-radius:20px;cursor:pointer;
+}
+section{padding:85px 7%;scroll-margin-top:75px}
+.section-title{
+    text-align:center;font-size:36px;
+    margin-bottom:18px;color:var(--gold);
+}
+.section-desc{
+    text-align:center;color:#c5d7d1;margin-bottom:40px;
+}
+.hero{
+    min-height:650px;display:flex;
+    justify-content:center;align-items:center;
+    text-align:center;
+    background:linear-gradient(#001a1680,#001a16d9),
+    url("cover.jfif") center/cover;
+}
+.hero-content{max-width:850px;padding:30px}
+.hero h1{
+    font-size:clamp(40px,7vw,75px);
+    color:var(--gold);margin-bottom:25px;
+    text-shadow:0 4px 20px black;
+}
+.hero p{font-size:20px;line-height:1.8;text-shadow:0 2px 8px black}
+.btn{
+    border:none;background:var(--red);color:white;
+    padding:15px 28px;border-radius:30px;
+    cursor:pointer;font-size:16px;transition:.3s;
+}
+.btn:hover{transform:scale(1.06);background:#ff5360}
+.hero .btn{margin-top:30px}
+.green-section{background:#0d2922}
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+.card{
+    background:#153a30;border:1px solid #ffffff18;
+    border-radius:18px;padding:22px;text-align:center;
+    transition:.3s;
+}
+.card:hover{transform:translateY(-7px);border-color:var(--gold)}
+.card img{
+    width:100%;height:210px;
+    object-fit:contain;border-radius:12px;margin-bottom:15px;
+}
+.card h3{color:var(--gold);margin-bottom:10px}
+.card p{color:#d4e5dc;line-height:1.5}
+
+/* ЁЛКА */
+.tree-section{background:radial-gradient(circle,#174b35,#071b18)}
+.tree-game{
+    max-width:850px;margin:auto;
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:25px;align-items:center;
+}
+.tree-area{
+    background:#102c24;border-radius:25px;
+    padding:25px;min-height:440px;
+    display:flex;align-items:center;justify-content:center;
+}
+.tree{
+    position:relative;width:280px;height:350px;
+    display:flex;justify-content:center;align-items:center;
+}
+.tree-emoji{
+    font-size:220px;
+    filter:drop-shadow(0 0 15px #00ff7740);
+}
+.tree-star{
+    position:absolute;top:-8px;font-size:48px;z-index:3;
+}
+.ornament{
+    position:absolute;font-size:28px;
+    z-index:4;animation:appear .3s;
+    pointer-events:none;
+}
+.tree-controls{
+    background:#153a30;border-radius:20px;padding:25px;
+}
+.tree-controls h3{
+    color:var(--gold);margin-bottom:20px;text-align:center;
+}
+.decorations{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+.decorations button{
+    background:#245443;border:1px solid #ffffff20;
+    color:white;border-radius:12px;padding:14px 5px;
+    font-size:25px;cursor:pointer;transition:.2s;
+}
+.decorations button:hover{background:#347c5e;transform:scale(1.08)}
+.tree-controls .btn{width:100%;margin-top:15px}
+
+/* МЕМЫ */
+.meme-card img{height:230px;object-fit:contain;background:#071b18}
+
+/* ПИСЬМО */
+.letter-box{
+    max-width:650px;margin:auto;background:#153a30;
+    padding:30px;border-radius:20px;border:1px solid #ffffff20;
+}
+.letter-box input,.letter-box textarea{
+    width:100%;padding:15px;margin-bottom:15px;
+    border-radius:10px;border:1px solid #456b5c;
+    background:#0b251e;color:white;font-size:16px;
+}
+.letter-box textarea{height:150px;resize:vertical}
+.letter-box input:focus,.letter-box textarea:focus{
+    outline:2px solid var(--gold);
+}
+.santa-reply{
+    display:none;margin-top:25px;background:#244c39;
+    padding:22px;border-radius:15px;
+    border-left:4px solid var(--gold);line-height:1.7;
+}
+.timer{color:var(--gold);text-align:center;margin-top:15px}
+
+/* УВЕДОМЛЕНИЕ НА САЙТЕ */
+.site-notification{
+    position:fixed;right:20px;top:90px;
+    z-index:500;background:#153a30;
+    border:1px solid var(--gold);
+    border-radius:15px;padding:20px;
+    width:min(340px,calc(100% - 40px));
+    box-shadow:0 10px 40px #0009;
+    display:none;animation:appear .4s;
+}
+.site-notification h3{color:var(--gold);margin-bottom:8px}
+.site-notification button{
+    margin-top:12px;background:var(--red);
+    color:white;border:0;padding:9px 15px;
+    border-radius:8px;cursor:pointer;
+}
+
+/* ФИЛЬМ */
+.movie-section{background:#102b23}
+.movie-container{
+    max-width:900px;margin:auto;background:#183e31;
+    padding:20px;border-radius:20px;
+}
+.movie-container iframe{
+    width:100%;aspect-ratio:16/9;
+    border:none;border-radius:12px;
+}
+
+/* ПОДАРКИ */
+.gift-card img{height:230px}
+.gift-number{display:inline-block;margin-bottom:12px;color:var(--gold)}
+
+.snowflake{
+    position:fixed;top:-20px;color:white;
+    pointer-events:none;z-index:200;
+    animation:snowfall linear forwards;
+}
+@keyframes snowfall{
+    to{transform:translateY(110vh) rotate(360deg)}
+}
+@keyframes appear{
+    from{opacity:0;transform:scale(.7)}
+    to{opacity:1;transform:scale(1)}
+}
+footer{
+    padding:35px;text-align:center;
+    background:#04120f;color:#b8c9c1;
+}
+footer span{color:var(--gold)}
+
+@media(max-width:700px){
+    nav{justify-content:center}
+    nav a{display:inline-block;margin:5px}
+    .tree-game{grid-template-columns:1fr}
+    section{padding:60px 5%}
+    .hero{min-height:570px}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="music.m4a" type="audio/mp4">
+</audio>
+
+<header>
+<nav>
+    <div class="logo">🎄 NEW YEAR</div>
+    <div>
+        <a href="#home">Главная</a>
+        <a href="#tree">Ёлка</a>
+        <a href="#memes">Мемы</a>
+        <a href="#letter">Дед Мороз</a>
+        <a href="#movie">Фильм</a>
+        <a href="#gifts">Подарки</a>
+    </div>
+    <button class="music-btn" onclick="toggleMusic()" id="musicButton">🔊 Музыка</button>
+</nav>
+</header>
+
+<!-- ГЛАВНАЯ -->
+<section class="hero" id="home">
+<div class="hero-content">
+    <h1>🎄 С Новым 2027 годом! 🎄</h1>
+    <p>
+        Пусть этот волшебный праздник принесёт тебе
+        море счастья, радости, улыбок и незабываемых
+        впечатлений! Пусть все мечты сбываются,
+        а каждый день будет наполнен чудесами!
+        Желаю здоровья, успехов, исполнения желаний
+        и огромного количества подарков!
+    </p>
+    <button class="btn" onclick="document.querySelector('#tree').scrollIntoView()">
+        Создать свою ёлку ✨
+    </button>
+</div>
+</section>
+
+<!-- РЕДАКТОР ЁЛКИ -->
+<section class="tree-section" id="tree">
+<h2 class="section-title">🎄 Редактор новогодней ёлки</h2>
+<p class="section-desc">Создай самую красивую ёлку!</p>
+
+<div class="tree-game">
+<div class="tree-area">
+    <div class="tree">
+        <div class="tree-emoji">🎄</div>
+        <div class="tree-star">⭐</div>
+        <div id="ornaments"></div>
+    </div>
+</div>
+
+<div class="tree-controls">
+    <h3>🎁 Украшения</h3>
+    <div class="decorations">
+        <button onclick="addDecoration('🔴')">🔴</button>
+        <button onclick="addDecoration('🔵')">🔵</button>
+        <button onclick="addDecoration('🟡')">🟡</button>
+        <button onclick="addDecoration('🎀')">🎀</button>
+        <button onclick="addDecoration('❄️')">❄️</button>
+        <button onclick="addDecoration('🟣')">🟣</button>
+        <button onclick="addDecoration('🔔')">🔔</button>
+        <button onclick="addDecoration('🍬')">🍬</button>
+        <button onclick="addDecoration('✨')">✨</button>
+        <button onclick="addDecoration('❤️')">❤️</button>
+        <button onclick="addDecoration('🎁')">🎁</button>
+        <button onclick="addDecoration('🌟')">🌟</button>
+    </div>
+    <button class="btn" onclick="clearTree()">🗑️ Очистить ёлку</button>
+    <p style="text-align:center;margin-top:15px;color:#ccc">
+        Украшений: <span id="count">0</span>
+    </p>
+</div>
+</div>
+</section>
+
+<!-- МЕМЫ -->
+<section class="green-section" id="memes">
+<h2 class="section-title">😂 Новогодние мемы</h2>
+<p class="section-desc">Немного новогоднего юмора!</p>
+<div class="cards">
+    <div class="card meme-card">
+        <img src="mem1.jpg" alt="Мем 1">
+        <h3>Мем №1</h3>
+    </div>
+    <div class="card meme-card">
+        <img src="mem2.webp" alt="Мем 2">
+        <h3>Мем №2</h3>
+    </div>
+    <div class="card meme-card">
+        <img src="mem3.webp" alt="Мем 3">
+        <h3>Мем №3</h3>
+    </div>
+</div>
+</section>
+
+<!-- ПИСЬМО -->
+<section id="letter">
+<h2 class="section-title">🎅 Письмо Деду Морозу</h2>
+<p class="section-desc">Напиши письмо Дедушке Морозу!</p>
+
+<div class="letter-box">
+    <h3 style="text-align:center;color:var(--gold);margin-bottom:20px">
+        ✉️ Почта Великого Устюга
+    </h3>
+    <input type="text" id="sender" placeholder="Как тебя зовут?">
+    <textarea id="letterText" placeholder="Дорогой Дедушка Мороз! Я хочу..."></textarea>
+    <button class="btn" style="width:100%" onclick="sendLetter()">
+        📩 Отправить письмо
+    </button>
+    <div class="timer" id="timer"></div>
+    <div class="santa-reply" id="reply">
+        <h3 style="color:var(--gold)">🎅 Ответ Деда Мороза:</h3>
+        <p id="replyText"></p>
+    </div>
+</div>
+</section>
+
+<!-- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ -->
+<div class="site-notification" id="siteNotification">
+    <h3>🎅 Дед Мороз ответил!</h3>
+    <p>Тебе пришло новое письмо! Открой его на сайте.</p>
+    <button onclick="openSantaReply()">Прочитать ответ</button>
+</div>
+
+<!-- ФИЛЬМ -->
+<section class="movie-section" id="movie">
+<h2 class="section-title">🎬 Новогодний кинотеатр</h2>
+<p class="section-desc">Устраивайся поудобнее и наслаждайся фильмом!</p>
+
+<div class="movie-container">
+    <h2 style="color:var(--gold);margin-bottom:18px;text-align:center">
+        Гарри Поттер и Тайная комната 🪄
+    </h2>
+
+    <iframe width="720" height="405"
+    src="https://rutube.ru/play/embed/a9352fba1df9dec1b2dc599933bd4e1c/"
+    style="border: none;"
+    allow="clipboard-write; autoplay"
+    allowFullScreen></iframe>
+</div>
+</section>
+
+<!-- ПОДАРКИ -->
+<section id="gifts">
+<h2 class="section-title">🎁 Мои желания на Новый год</h2>
+<p class="section-desc">Вот какие подарки я мечтаю получить!</p>
+
+<div class="cards">
+    <div class="card gift-card">
+        <span class="gift-number">ПОДАРОК №1</span>
+        <img src="gift1.webp" alt="Клавиатура">
+        <h3>⌨️ Игровая клавиатура</h3>
+        <p>Красивая игровая клавиатура с подсветкой!</p>
+    </div>
+
+    <div class="card gift-card">
+        <span class="gift-number">ПОДАРОК №2</span>
+        <img src="gift2.webp" alt="Наушники">
+        <h3>🎧 Игровые наушники</h3>
+        <p>Мощный звук и хорошее качество микрофона!</p>
+    </div>
+
+    <div class="card gift-card">
+        <span class="gift-number">ПОДАРОК №3</span>
+        <img src="gift3.webp" alt="PS5">
+        <h3>🎮 PlayStation 5</h3>
+        <p>Моя большая мечта — собственная PS5!</p>
+    </div>
+</div>
+</section>
+
+<footer>
+    <h2>🎄 С Новым 2027 годом! 🎄</h2>
+    <p style="margin-top:12px">Сделано с любовью и новогодним настроением ❤️</p>
+    <p style="margin-top:10px">© 2027 | <span>Пусть мечты сбываются!</span></p>
+</footer>
+
+<script>
+
+// МУЗЫКА
+const music = document.getElementById("music");
+
+function toggleMusic(){
+    const button = document.getElementById("musicButton");
+    if(music.paused){
+        music.play().then(()=>{
+            button.textContent="🔊 Музыка";
+        }).catch(()=>{
+            alert("Не удалось запустить музыку. Проверь music.m4a");
+        });
+    }else{
+        music.pause();
+        button.textContent="🔇 Музыка";
+    }
+}
+
+// АВТОЗАПУСК ПОСЛЕ ПЕРВОГО НАЖАТИЯ
+document.addEventListener("click",function(){
+    if(music.paused) music.play().catch(()=>{});
+},{once:true});
+
+// ЁЛКА
+let decorationCount=0;
+
+function addDecoration(emoji){
+    const ornaments=document.getElementById("ornaments");
+    const decoration=document.createElement("div");
+    decoration.className="ornament";
+    decoration.textContent=emoji;
+
+    decoration.style.left=(20+Math.random()*190)+"px";
+    decoration.style.top=(65+Math.random()*230)+"px";
+
+    ornaments.appendChild(decoration);
+    decorationCount++;
+    document.getElementById("count").textContent=decorationCount;
+}
+
+function clearTree(){
+    document.getElementById("ornaments").innerHTML="";
+    decorationCount=0;
+    document.getElementById("count").textContent="0";
+}
+
+// ОТВЕТЫ ДЕДА МОРОЗА
+const santaReplies=[
+    "Хо-хо-хо! Я получил твоё письмо! Желаю тебе исполнения всех желаний!",
+    "Твоё письмо уже в моей волшебной книге! Эльфы готовят подарки!",
+    "Спасибо за письмо! В этом году тебя ждёт много чудес!",
+    "Я очень рад твоему письму! Продолжай верить в волшебство!",
+    "Мои олени уже готовятся к путешествию! До встречи под ёлкой!",
+    "Желаю тебе счастья, здоровья и невероятных приключений!",
+    "Эльфы передали мне твоё письмо. Оно очень интересное!",
+    "Хо-хо-хо! Надеюсь, ты хорошо себя вёл в этом году!"
+];
+
+let replyTimeout=null;
+let countdownInterval=null;
+let currentReply="";
+
+async function requestNotificationPermission(){
+    if(!("Notification" in window)){
+        return;
+    }
+
+    if(Notification.permission==="default"){
+        try{
+            await Notification.requestPermission();
+        }catch(error){
+            console.log("Уведомления недоступны");
+        }
+    }
+}
+
+function sendLetter(){
+    const name=document.getElementById("sender").value.trim();
+    const message=document.getElementById("letterText").value.trim();
+    const timer=document.getElementById("timer");
+    const reply=document.getElementById("reply");
+
+    if(!name||!message){
+        alert("Заполни имя и напиши письмо!");
+        return;
+    }
+
+    if(message.length<5){
+        alert("Напиши письмо немного подробнее!");
+        return;
+    }
+
+    clearTimeout(replyTimeout);
+    clearInterval(countdownInterval);
+
+    document.getElementById("siteNotification").style.display="none";
+    reply.style.display="none";
+
+    requestNotificationPermission();
+
+    let delay=120+Math.floor(Math.random()*61);
+    let remaining=delay;
+
+    timer.textContent="📨 Письмо отправлено Деду Морозу!";
+
+    countdownInterval=setInterval(()=>{
+        remaining--;
+
+        let min=Math.floor(remaining/60);
+        let sec=remaining%60;
+
+        timer.textContent=
+            `🎅 Ответ придёт через ${min}:${String(sec).padStart(2,"0")}`;
+
+        if(remaining<=0){
+            clearInterval(countdownInterval);
+        }
+    },1000);
+
+    replyTimeout=setTimeout(()=>{
+        const answer=santaReplies[
+            Math.floor(Math.random()*santaReplies.length)
+        ];
+
+        currentReply=`Дорогой(ая), ${name}! ${answer}`;
+
+        document.getElementById("replyText").textContent=currentReply;
+        reply.style.display="block";
+        timer.textContent="🎉 Дед Мороз ответил!";
+
+        // Уведомление прямо на сайте
+        document.getElementById("siteNotification").style.display="block";
+
+        // Системное уведомление браузера
+        if("Notification" in window &&
+           Notification.permission==="granted"){
+
+            const notification=new Notification("🎅 Дед Мороз ответил!",{
+                body:"Тебе пришло новое письмо! Нажми, чтобы прочитать.",
+                icon:"cover.jfif"
+            });
+
+            notification.onclick=()=>{
+                window.focus();
+                openSantaReply();
+                notification.close();
+            };
+        }else{
+            // Если браузер не разрешил системные уведомления
+            alert("🎅 Дед Мороз ответил на твоё письмо!");
+        }
+
+    },delay*1000);
+}
+
+function openSantaReply(){
+    document.getElementById("reply").style.display="block";
+    document.getElementById("siteNotification").style.display="none";
+    document.getElementById("reply").scrollIntoView({
+        behavior:"smooth",block:"center"
+    });
+}
+
+// СНЕГОПАД
+function createSnowflake(){
+    const snow=document.createElement("div");
+    snow.className="snowflake";
+    snow.textContent=Math.random()>.5?"❄":"❅";
+    snow.style.left=Math.random()*100+"vw";
+    snow.style.fontSize=(10+Math.random()*20)+"px";
+    snow.style.opacity=.4+Math.random()*.6;
+
+    const duration=5+Math.random()*8;
+    snow.style.animationDuration=duration+"s";
+
+    document.body.appendChild(snow);
+    setTimeout(()=>snow.remove(),duration*1000);
+}
+
+setInterval(createSnowflake,180);
+
+</script>
+</body>
+</html>
